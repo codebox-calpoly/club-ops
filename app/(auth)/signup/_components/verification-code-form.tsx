@@ -13,11 +13,6 @@ const formattedCode = new RegExp(
   String.raw`^[0-9](?:[\s-]*[0-9]){${codeLength - 1}}$`,
 );
 
-const errorMessages = {
-  incomplete: "Enter all six digits to continue.",
-  paste: "Paste exactly six digits.",
-};
-
 function focusCode(input: HTMLInputElement | null) {
   input?.focus();
 }
@@ -34,7 +29,7 @@ function digitsOnly(value: string) {
 
 export function VerificationCodeForm({ onVerify }: { onVerify: () => void }) {
   const [entry, setEntry] = useState({ code: "", start: 0, end: 0 });
-  const [error, setError] = useState<keyof typeof errorMessages | null>(null);
+  const [hasPasteError, setHasPasteError] = useState(false);
   const pointerStart = useRef<number | null>(null);
   const { code, start, end } = entry;
   const isComplete = code.length === codeLength;
@@ -55,14 +50,14 @@ export function VerificationCodeForm({ onVerify }: { onVerify: () => void }) {
     }
 
     syncInput(input);
-    if (digits.length === codeLength || error === "paste") setError(null);
+    setHasPasteError(false);
   }
 
   function pasteCode(event: ClipboardEvent<HTMLInputElement>) {
     event.preventDefault();
     const text = event.clipboardData.getData("text/plain").trim();
     if (!formattedCode.test(text)) {
-      setError("paste");
+      setHasPasteError(true);
       return;
     }
 
@@ -70,7 +65,7 @@ export function VerificationCodeForm({ onVerify }: { onVerify: () => void }) {
     input.value = digitsOnly(text);
     input.setSelectionRange(codeLength, codeLength);
     syncInput(input);
-    setError(null);
+    setHasPasteError(false);
   }
 
   function selectDigits(event: MouseEvent<HTMLInputElement>) {
@@ -105,9 +100,9 @@ export function VerificationCodeForm({ onVerify }: { onVerify: () => void }) {
             inputMode="numeric"
             autoComplete="one-time-code"
             aria-describedby={
-              error ? "code-instructions code-error" : "code-instructions"
+              hasPasteError ? "code-instructions code-error" : "code-instructions"
             }
-            aria-invalid={(error !== null && !isComplete) || undefined}
+            aria-invalid={(hasPasteError && !isComplete) || undefined}
             pattern={`[0-9]{${codeLength}}`}
             required
             onChange={(event) => updateCode(event.currentTarget)}
@@ -117,11 +112,6 @@ export function VerificationCodeForm({ onVerify }: { onVerify: () => void }) {
             }}
             onClick={selectDigits}
             onPaste={pasteCode}
-            onInvalid={(event) => {
-              event.preventDefault();
-              setError("incomplete");
-              focusCode(event.currentTarget);
-            }}
           />
           <div
             className="grid grid-cols-6 gap-1.5 sm:gap-2"
@@ -151,13 +141,13 @@ export function VerificationCodeForm({ onVerify }: { onVerify: () => void }) {
             })}
           </div>
         </div>
-        {error && (
+        {hasPasteError && (
           <p
             className="mt-2 text-base text-(--signup-error)"
             id="code-error"
             role="alert"
           >
-            {errorMessages[error]}
+            Paste exactly six digits.
           </p>
         )}
       </div>

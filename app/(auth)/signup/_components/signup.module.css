@@ -68,6 +68,10 @@
   @apply relative grid min-h-11 content-center;
 }
 
+.codeField:has(input:focus-visible:valid) {
+  @apply rounded-lg outline-2 outline-offset-4 outline-(--signup-accent);
+}
+
 .codeSlot {
   @apply grid aspect-square min-w-0 place-items-center rounded-lg border border-(--signup-field-border) bg-(--signup-field);
   @apply text-xl font-semibold tabular-nums sm:text-2xl;
