@@ -37,22 +37,43 @@
   }
 }
 
+.panel {
+  @apply rounded-2xl border border-(--signup-divider) bg-(--signup-panel) p-6 sm:p-10;
+}
+
+.panel:has(> .backAction) {
+  @apply pt-4 sm:pt-5;
+}
+
+.stepBody,
+.codeForm {
+  @apply grid gap-4;
+}
+
+.stepBody {
+  @apply mt-4;
+}
+
 .fieldLabel {
-  @apply mb-1.5 block text-base font-semibold;
+  @apply mb-2 block text-base font-semibold;
 }
 
 .description {
-  @apply mt-3 wrap-anywhere text-base leading-6 text-(--signup-muted);
+  @apply wrap-anywhere text-base leading-6 text-(--signup-muted);
 }
 
 .textInput {
-  @apply w-full rounded-lg border border-(--signup-field-border) bg-(--signup-field);
-  @apply px-3 py-2.5 text-lg caret-(--signup-accent);
+  @apply min-h-12 w-full rounded-lg border border-(--signup-field-border) bg-(--signup-field);
+  @apply px-3 py-2 text-lg caret-(--signup-accent);
   @apply focus:border-(--signup-accent) focus:outline-2 focus:outline-offset-1 focus:outline-(--signup-accent);
 }
 
+.textInput[aria-invalid="true"] {
+  @apply border-(--signup-error) focus:border-(--signup-error) focus:outline-(--signup-error);
+}
+
 .primaryButton {
-  @apply w-full rounded-lg bg-(--signup-accent) px-4 py-2.5 text-lg font-bold text-(--signup-accent-text);
+  @apply min-h-12 w-full rounded-lg bg-(--signup-accent) px-4 py-2 text-lg font-bold text-(--signup-accent-text);
   @apply enabled:cursor-pointer enabled:hover:bg-(--signup-accent-hover);
   @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--signup-accent);
   @apply disabled:cursor-not-allowed disabled:bg-(--signup-disabled) disabled:text-(--signup-muted) disabled:opacity-80;
@@ -64,12 +85,13 @@
   @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--signup-accent);
 }
 
-.codeField {
-  @apply relative grid min-h-11 content-center;
+.backAction {
+  @apply block min-h-8 cursor-pointer text-sm;
+  text-decoration-skip-ink: none;
 }
 
-.codeField:has(input:focus-visible:valid) {
-  @apply rounded-lg outline-2 outline-offset-4 outline-(--signup-accent);
+.codeField {
+  @apply relative grid min-h-11 content-center;
 }
 
 .codeSlot {

@@ -1,6 +1,9 @@
 import { useCallback, useState, type SubmitEvent } from "react";
 import styles from "./signup.module.css";
 
+const usernameMaxLength = 32;
+const usernameHint = `Use up to ${usernameMaxLength} letters, numbers, underscores, or hyphens.`;
+
 export type SignupDetails = {
   username: string;
   email: string;
@@ -16,9 +19,13 @@ export function SignupDetailsForm({
   onContinue,
 }: SignupDetailsFormProps) {
   const [isValid, setIsValid] = useState(false);
+  const [isUsernameInvalid, setIsUsernameInvalid] = useState(false);
 
   const syncValidity = useCallback((form: HTMLFormElement | null) => {
-    if (form) setIsValid(form.matches(":valid"));
+    if (!form) return;
+    const username = form.querySelector<HTMLInputElement>("#username");
+    setIsValid(form.matches(":valid"));
+    setIsUsernameInvalid(username?.validity.patternMismatch ?? false);
   }, []);
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -34,7 +41,7 @@ export function SignupDetailsForm({
   return (
     <form
       ref={syncValidity}
-      className={`mt-3 space-y-5 ${details.email ? styles.detailsReveal : ""}`}
+      className={`${styles.stepBody} ${details.email ? styles.detailsReveal : ""}`}
       method="post"
       onChange={(event) => syncValidity(event.currentTarget)}
       onFocus={(event) => syncValidity(event.currentTarget)}
@@ -51,10 +58,17 @@ export function SignupDetailsForm({
           autoComplete="username"
           autoCapitalize="none"
           defaultValue={details.username}
-          pattern="[A-Za-z0-9_\-]+"
-          title="Use only letters, numbers, underscores, and hyphens."
+          pattern={String.raw`[A-Za-z0-9_\-]{1,${usernameMaxLength}}`}
+          title={usernameHint}
+          aria-invalid={isUsernameInvalid || undefined}
+          aria-describedby={isUsernameInvalid ? "username-error" : undefined}
           required
         />
+        {isUsernameInvalid && (
+          <p className="mt-2 text-sm text-(--signup-error)" id="username-error" role="alert">
+            {usernameHint}
+          </p>
+        )}
       </div>
 
       <div>

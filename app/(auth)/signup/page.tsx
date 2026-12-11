@@ -23,7 +23,7 @@ export default function SignupPage() {
         <p className="mb-4 text-lg font-bold text-(--signup-muted)">
           Club Operations
         </p>
-        <div className="rounded-2xl border border-(--signup-divider) bg-(--signup-panel) p-6 sm:p-10">
+        <div className={styles.panel}>
           <SignupFlow />
         </div>
       </div>

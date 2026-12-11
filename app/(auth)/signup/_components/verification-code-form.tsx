@@ -84,7 +84,7 @@ export function VerificationCodeForm({ onVerify }: { onVerify: () => void }) {
   }
 
   return (
-    <form className="mt-6 space-y-5" method="post" onSubmit={handleSubmit}>
+    <form className={styles.codeForm} method="post" onSubmit={handleSubmit}>
       <div>
         <label className={styles.fieldLabel} htmlFor="code">
           Verification code
@@ -98,7 +98,7 @@ export function VerificationCodeForm({ onVerify }: { onVerify: () => void }) {
             type="text"
             dir="ltr"
             inputMode="numeric"
-            autoComplete="one-time-code"
+            autoComplete="off"
             aria-describedby={
               hasPasteError ? "code-instructions code-error" : "code-instructions"
             }
@@ -114,7 +114,7 @@ export function VerificationCodeForm({ onVerify }: { onVerify: () => void }) {
             onPaste={pasteCode}
           />
           <div
-            className="grid grid-cols-6 gap-1.5 sm:gap-2"
+            className="grid grid-cols-6 gap-2"
             dir="ltr"
             aria-hidden="true"
           >

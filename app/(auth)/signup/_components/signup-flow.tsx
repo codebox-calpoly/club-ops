@@ -33,6 +33,16 @@ export function SignupFlow() {
 
   return (
     <>
+      {step === "code" && (
+        <button
+          className={`${styles.textAction} ${styles.backAction} ${styles.codeReveal}`}
+          type="button"
+          onClick={() => setFlow({ step: "details", details })}
+        >
+          <span aria-hidden="true">←</span>{" Back"}
+        </button>
+      )}
+
       <h1
         key={step}
         ref={flow && step !== "code" ? focusHeading : undefined}
@@ -50,7 +60,7 @@ export function SignupFlow() {
       )}
 
       {step === "code" && (
-        <div className={styles.codeReveal}>
+        <div className={`${styles.stepBody} ${styles.codeReveal}`}>
           <p className={styles.description} id="code-instructions">
             Use the six digit verification code sent to{" "}
             <strong className="font-semibold">{details.email}</strong>
@@ -60,33 +70,25 @@ export function SignupFlow() {
           <VerificationCodeForm
             onVerify={() => setFlow({ step: "complete", details })}
           />
-
-          <button
-            className={`${styles.textAction} mt-3 min-h-11 cursor-pointer text-base`}
-            type="button"
-            onClick={() => setFlow({ step: "details", details })}
-          >
-            Go back
-          </button>
         </div>
       )}
 
       {step === "complete" && (
-        <>
+        <div className={styles.stepBody}>
           <p className={styles.description}>
             The demo code for {details.email} was accepted.
           </p>
           <button
-            className={`${styles.primaryButton} mt-6`}
+            className={styles.primaryButton}
             type="button"
             onClick={resetPreview}
           >
             Start over
           </button>
-        </>
+        </div>
       )}
 
-      <p className="mt-6 border-t border-(--signup-divider) pt-2.5 text-base text-(--signup-muted)">
+      <p className="mt-6 border-t border-(--signup-divider) pt-2 text-base text-(--signup-muted)">
         Already have an account?{" "}
         <Link
           className={`${styles.textAction} inline-flex min-h-11 items-center`}
