@@ -8,6 +8,7 @@ import {
 import styles from "./signup.module.css";
 
 const codeLength = 6;
+const emptyEntry = { code: "", start: 0, end: 0 };
 const digitIndexes = Array.from({ length: codeLength }, (_, index) => index);
 const formattedCode = new RegExp(
   String.raw`^[0-9](?:[\s-]*[0-9]){${codeLength - 1}}$`,
@@ -28,8 +29,9 @@ function digitsOnly(value: string) {
 }
 
 export function VerificationCodeForm({ onVerify }: { onVerify: () => void }) {
-  const [entry, setEntry] = useState({ code: "", start: 0, end: 0 });
+  const [entry, setEntry] = useState(emptyEntry);
   const [hasPasteError, setHasPasteError] = useState(false);
+  const [resendCount, setResendCount] = useState(0);
   const pointerStart = useRef<number | null>(null);
   const { code, start, end } = entry;
   const isComplete = code.length === codeLength;
@@ -83,6 +85,13 @@ export function VerificationCodeForm({ onVerify }: { onVerify: () => void }) {
     onVerify();
   }
 
+  function resendCode() {
+    pointerStart.current = null;
+    setEntry(emptyEntry);
+    setHasPasteError(false);
+    setResendCount((count) => count + 1);
+  }
+
   return (
     <form className={styles.codeForm} method="post" onSubmit={handleSubmit}>
       <div>
@@ -91,6 +100,7 @@ export function VerificationCodeForm({ onVerify }: { onVerify: () => void }) {
         </label>
         <div className={styles.codeField}>
           <input
+            key={resendCount}
             ref={focusCode}
             className="absolute inset-0 z-10 h-full w-full cursor-text opacity-0"
             id="code"
@@ -154,6 +164,20 @@ export function VerificationCodeForm({ onVerify }: { onVerify: () => void }) {
       <button className={styles.primaryButton} type="submit" disabled={!isComplete}>
         Verify code
       </button>
+      <div>
+        <button
+          className={`${styles.textAction} min-h-8 cursor-pointer text-sm`}
+          type="button"
+          onClick={resendCode}
+        >
+          Resend code
+        </button>
+        <p className="text-sm text-(--signup-muted)" role="status">
+          {resendCount > 0 && (
+            <span key={resendCount}>Resend simulated. Enter any six digits.</span>
+          )}
+        </p>
+      </div>
     </form>
   );
 }
