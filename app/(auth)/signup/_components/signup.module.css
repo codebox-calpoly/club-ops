@@ -1,0 +1,159 @@
+@reference "../../../globals.css";
+
+.palette {
+  color-scheme: light dark;
+  --signup-canvas: #ebf2fa;
+  --signup-panel: #f8fbfe;
+  --signup-text: #172e3e;
+  --signup-muted: #3d5568;
+  --signup-divider: #cfdeea;
+  --signup-field: #ffffff;
+  --signup-field-border: #427aa1;
+  --signup-accent: #05668d;
+  --signup-accent-hover: #044f70;
+  --signup-accent-text: #ebf2fa;
+  --signup-disabled: #dbe2e9;
+  --signup-error: #9e2633;
+  --signup-filled: #679436;
+  --signup-selection: #a5be00;
+  --signup-selection-text: #1d2b14;
+  --signup-reveal-easing: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  .palette {
+    --signup-canvas: #18242d;
+    --signup-panel: #202f3b;
+    --signup-text: #ebf2fa;
+    --signup-muted: #b6cada;
+    --signup-divider: #385066;
+    --signup-field: #1c2a35;
+    --signup-field-border: #7393ac;
+    --signup-accent: #abcfe6;
+    --signup-accent-hover: #c3ddef;
+    --signup-accent-text: #172e3e;
+    --signup-disabled: #394550;
+    --signup-error: #ffb3ba;
+  }
+}
+
+.panel {
+  @apply rounded-2xl border border-(--signup-divider) bg-(--signup-panel) p-6 sm:p-10;
+}
+
+.panel:has(> .backAction) {
+  @apply pt-4 sm:pt-5;
+}
+
+.stepBody,
+.codeForm {
+  @apply grid gap-4;
+}
+
+.stepBody {
+  @apply mt-4;
+}
+
+.fieldLabel {
+  @apply mb-2 block text-base font-semibold;
+}
+
+.description {
+  @apply wrap-anywhere text-base leading-6 text-(--signup-muted);
+}
+
+.textInput {
+  @apply min-h-12 w-full rounded-lg border border-(--signup-field-border) bg-(--signup-field);
+  @apply px-3 py-2 text-lg caret-(--signup-accent);
+  @apply focus:border-(--signup-accent) focus:outline-2 focus:outline-offset-1 focus:outline-(--signup-accent);
+}
+
+.textInput[aria-invalid="true"] {
+  @apply border-(--signup-error) focus:border-(--signup-error) focus:outline-(--signup-error);
+}
+
+.primaryButton {
+  @apply min-h-12 w-full rounded-lg bg-(--signup-accent) px-4 py-2 text-lg font-bold text-(--signup-accent-text);
+  @apply enabled:cursor-pointer enabled:hover:bg-(--signup-accent-hover);
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--signup-accent);
+  @apply disabled:cursor-not-allowed disabled:bg-(--signup-disabled) disabled:text-(--signup-muted) disabled:opacity-80;
+  @apply motion-safe:transition-[background-color,color,opacity] motion-safe:duration-200;
+}
+
+.textAction {
+  @apply rounded-sm font-bold text-(--signup-accent) underline underline-offset-4 hover:text-(--signup-accent-hover);
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--signup-accent);
+}
+
+.backAction {
+  @apply block min-h-8 cursor-pointer text-sm;
+  text-decoration-skip-ink: none;
+}
+
+.codeField {
+  @apply relative grid min-h-11 content-center;
+}
+
+.codeSlot {
+  @apply grid aspect-square min-w-0 place-items-center rounded-lg border border-(--signup-field-border) bg-(--signup-field);
+  @apply text-xl font-semibold tabular-nums sm:text-2xl;
+  outline: 2px solid transparent;
+  outline-offset: 1px;
+}
+
+.codeSlot[data-filled] {
+  border-color: var(--signup-filled);
+}
+
+.codeField:focus-within .codeSlot[data-active] {
+  outline-color: var(--signup-accent);
+  border-color: var(--signup-accent);
+}
+
+.codeField:focus-within .codeSlot[data-selected] {
+  background-color: var(--signup-selection);
+  color: var(--signup-selection-text);
+}
+
+@keyframes reveal {
+  from {
+    opacity: var(--reveal-opacity, 0);
+    transform: translateY(var(--reveal-offset));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .codeReveal {
+    --reveal-offset: 0.625rem;
+  }
+
+  .detailsReveal {
+    --reveal-offset: -0.625rem;
+  }
+
+  .codeReveal,
+  .detailsReveal {
+    animation: reveal 240ms var(--signup-reveal-easing) both;
+  }
+
+  .codeField {
+    --digit-duration: 140ms;
+  }
+
+  .codeSlot {
+    transition-property: border-color, outline-color;
+    transition-duration: var(--digit-duration);
+    transition-timing-function: var(--signup-reveal-easing);
+  }
+
+  .digitReveal {
+    --reveal-offset: 0.18rem;
+    --reveal-opacity: 0.35;
+    animation: reveal var(--digit-duration) var(--signup-reveal-easing);
+  }
+}
